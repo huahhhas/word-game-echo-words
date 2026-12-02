@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Words — a 60-second word chain game</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">ECHO&nbsp;WORDS</div>
+    <div class="hud-stat"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+    <div class="hud-stat"><span class="hud-label">STREAK</span><span id="hud-chain" class="hud-value">0</span></div>
+    <div class="hud-stat"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">60</span></div>
+  </header>
+  <div id="timebar"><div id="timefill"></div></div>
+
+  <main>
+    <!-- Title / how-to-play screen -->
+    <section id="screen-title" class="screen">
+      <h1>ECHO <span class="accent">WORDS</span></h1>
+      <p class="tagline">Sixty seconds. One chain of words. Every word must echo the last.</p>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><strong>Start from the seed word.</strong> Your first word must begin with its last letter.</li>
+          <li><strong>Every word must contain the glowing ECHO letter.</strong> The echo letter changes after each word you land.</li>
+          <li><strong>Chain on:</strong> each new word starts with the last letter of the word before it. Longer words score more; rare letters <b>J Q X Z</b> pay +15 each.</li>
+          <li><strong>A wrong word breaks the chain</strong> — the clock keeps running, so think fast and rebuild.</li>
+          <li><strong>60 seconds.</strong> Most words, longest chain, best score wins the round.</li>
+        </ol>
+        <p class="controls"><strong>Controls:</strong> type a word, press <kbd>Enter</kbd> (or click <b>Play word</b>). <kbd>Esc</kbd> pauses. Click <b>Start</b> to begin.</p>
+        <p class="twist"><strong>The twist:</strong> you are not just finding words — you are steering a chain through a moving target letter, so every word you pick decides what you can play next.</p>
+      </div>
+      <p class="seedline">Seed word: <span id="title-seed" class="seedword">—</span></p>
+      <button id="btn-start" class="bigbtn" type="button">▶&nbsp; Start the round</button>
+      <p class="bestline">Best score: <span id="title-best">0</span></p>
+    </section>
+
+    <!-- Play screen -->
+    <section id="screen-play" class="screen" hidden>
+      <div class="echo-row">
+        <div class="echo-box">
+          <span class="echo-label">ECHO LETTER — every word must contain it</span>
+          <span id="echo-letter" class="echo-letter">E</span>
+        </div>
+        <div class="last-box">
+          <span class="last-label">CHAIN FROM</span>
+          <span id="last-word" class="last-word">CANDLE</span>
+          <span class="last-hint">your word must start with <b id="need-letter">E</b></span>
+        </div>
+      </div>
+      <div class="input-row">
+        <input id="word-input" type="text" autocomplete="off" autocapitalize="characters"
+               spellcheck="false" maxlength="12" placeholder="Type a word…" aria-label="Your word">
+        <button id="btn-submit" class="bigbtn" type="button">Play word ⏎</button>
+      </div>
+      <p id="feedback" class="feedback" role="status" aria-live="polite">Type a word that starts with E and contains E.</p>
+      <div class="chain-row">
+        <span class="chain-label">YOUR CHAIN</span>
+        <ol id="chain-list" class="chain-list"></ol>
+      </div>
+      <div class="play-foot">
+        <button id="btn-pause" class="smallbtn" type="button">Pause (Esc)</button>
+        <span id="paused-note" class="paused-note" hidden>⏸ Paused — press Esc or click Resume to continue.</span>
+        <button id="btn-resume" class="smallbtn" type="button" hidden>Resume</button>
+      </div>
+    </section>
+
+    <!-- End-of-round screen -->
+    <section id="screen-over" class="screen" hidden>
+      <h1>TIME'S UP!</h1>
+      <p class="tagline">The echo fades — here is how your chain sounded.</p>
+      <div class="final-score"><span class="final-label">FINAL SCORE</span><span id="final-score" class="final-value">0</span></div>
+      <div class="stats">
+        <div class="stat"><span class="stat-value" id="stat-words">0</span><span class="stat-label">words played</span></div>
+        <div class="stat"><span class="stat-value" id="stat-chain">0</span><span class="stat-label">longest chain</span></div>
+        <div class="stat"><span class="stat-value" id="stat-best">0</span><span class="stat-label">best score</span></div>
+      </div>
+      <p class="final-words-label">Your words:</p>
+      <p id="final-words" class="final-words">—</p>
+      <p id="final-note" class="final-note"></p>
+      <button id="btn-again" class="bigbtn" type="button">↻&nbsp; Play again</button>
+      <p class="bestline">Tip: a long word that ends in a friendly letter (E, R, T, S) keeps the chain alive.</p>
+    </section>
+  </main>
+
+  <footer>ECHO WORDS — an original 60-second word-chain game. No network, no account, just words.</footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
